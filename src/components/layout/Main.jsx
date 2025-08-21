@@ -1,14 +1,21 @@
+
 import { Outlet } from "react-router-dom";
-import Header from "./Header/Header";
-import Footer from "./Footer/Footer";
+import Footer from "./footer/Footer";
+import Navbar from "./Navbar/Navbar";
 
 const Main = () => {
-  return (
-    <div>
-      <Header />
-      <Outlet />
-      <Footer />
-    </div>
+
+
+  return (  
+    <>
+
+      <Navbar />
+      <main className="Main">
+        <Outlet />
+      </main>
+        <Footer />
+        </>
+    
   );
 };
 

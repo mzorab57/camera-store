@@ -1,13 +1,23 @@
-import React, { useState } from "react";
+import { useState , useEffect} from "react";
 import { Link } from "react-router-dom";
 import MenuItem from "./components/MenuItem";
 import MobileMenuItem from "./components/MobileMenuItem";
 import LanguageSwitcher from "./components/LanguageSwitcher";
-import navitemlist from "../../dataJson/navitemlist.json";
+// import ThemeSwitcher from "../../ui/ThemeSwitcher";
+import navitemlist from "../../../dataJson/navitemlist.json";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState(null);
+  const [isSticky, setIsSticky] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsSticky(window.scrollY > 0);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const toggleSubmenu = (title) => {
     setActiveSubmenu(activeSubmenu === title ? null : title);
@@ -19,12 +29,15 @@ const Navbar = () => {
   };
 
   return (
-    <nav>
-      <div className="container mx-auto px-4">
+    <nav  className={`fixed w-full z-50   transition-all duration-300 ${
+        isSticky ? "" : "bg-transparent"
+      }`}>
+        
+      <div className="container bg-primaryLighter/40 border-primary/30  border-t-0 border-l-0 border-r-0   border border-theme-primary/50 bg-theme-primary/30 mx-auto px-2 shadow-lg backdrop-blur-md text-white transition-colors duration-300">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img src="/logo.png" alt="Logo" className="h-8 w-auto" />
+          <Link to="/" className="flex justify-center items-center pt-1">
+            <img src="/service_logo.png" alt="Logo" className="h-10 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -36,9 +49,12 @@ const Navbar = () => {
             </ul>
           </nav>
 
-          <div className="flex">
-            {/* langyage Info */}
-            <LanguageSwitcher />
+          <div className="flex items-center space-x-3">
+            {/* Theme Switcher */}
+            {/* <ThemeSwitcher /> */}
+            
+            {/* Language Switcher */}
+            {/* <LanguageSwitcher /> */}
 
             {/* Mobile Menu Button */}
             <button

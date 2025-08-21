@@ -1,8 +1,14 @@
-import React from "react";
-import Router from "./routes";
+
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return <Router />;
+  return (
+  
+      <div className="min-h-screen bg-theme-background text-theme-text transition-colors duration-300">
+        <AppRoutes />
+      </div>
+    
+  );
 }
 
 export default App;
